@@ -1,0 +1,19 @@
+
+
+
+
+:root {
+  /*--fonts------*/
+  --primary-font: "Inter", sans-serif;
+
+
+  /*--color--*/
+  --content-bg:rgba(202, 196, 196, 0.046);
+  --primary-color:red;
+}
+
+
+
+p{
+    color:var(--primary-color);
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overflow Demo</title>
+
+<style>
+
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial;
+  background: #111;
+  color: white;
+}
+
+/* container */
+.container {
+  width: 100%;
+}
+
+/* ❌ PROBLEM: fixed height */
+.layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  height: 100vh;
+}
+
+/* sidebar */
+.sidebar {
+  background: #2c2c2c;
+  padding: 10px;
+}
+
+/* ❌ long unbroken text */
+.sidebar p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* content */
+.content {
+  background: #1a1a1a;
+  padding: 10px;
+}
+
+/* ❌ fixed width card causes overflow */
+.card {
+  width: 500px;
+  height: 150px;
+  background: crimson;
+  margin: 10px 0;
+}
+
+/* ❌ big image overflow */
+img {
+  width: 700px;
+  margin-top: 10px;
+}
+
+/* ❌ long word / url overflow */
+.bad-text {
+  margin-top: 10px;
+  color: yellow;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="layout">
+
+    <div class="sidebar">
+      <h2>Sidebar</h2>
+
+      <p>
+        ThisIsAVeryVeryVeryVeryVeryLongWordWithoutAnySpaceThatWillBreakTheLayout
+      </p>
+
+      <p class="bad-text">
+        https://this-is-a-very-long-url-that-will-overflow-the-container-kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+      </p>
+
+    </div>
+
+    <div class="content">
+
+      <h1>Main Content</h1>
+
+      <div class="card">Card 1</div>
+      <div class="card">Card 2</div>
+
+      <img src="https://via.placeholder.com/1200x600" alt="big">
+
+      <p class="bad-text">
+        AnotherSuperLongTextWithoutBreakThatWillGoOutsideTheBoxAndCreateOverflowIssue Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi recusandae temporibus itaque, rem dolorum quis corporis nulla laudantium deleniti, voluptatibus doloremque adipisci quaerat. Optio fugit maxime sed, dolore quisquam fugiat non nihil omnis ducimus. Nobis natus iusto nulla consequatur unde fuga, explicabo est dolores laborum dicta eos commodi rerum quasi praesentium reprehenderit facilis totam. Mollitia magnam culpa aperiam. Necessitatibus, aliquam aperiam ex autem qui, molestias molestiae veritatis quasi repellendus quis distinctio! Cumque repudiandae a earum error! Aliquam adipisci modi nihil asperiores facere vel aliquid molestias consequatur perferendis quas, suscipit beatae placeat provident voluptatem consectetur possimus dicta voluptatum alias explicabo. Laborum exercitationem neque natus delectus ut, dolorem eaque minima mollitia in voluptates numquam cupiditate pariatur placeat eligendi, quae quasi cum temporibus omnis. Aperiam quae soluta fugit pariatur corrupti temporibus vero quasi rem cupiditate commodi molestias quas ratione iure voluptatibus optio sit id quibusdam, reprehenderit hic ipsam dolor omnis sint? Rem recusandae hic doloribus odio inventore enim quasi delectus, cum, laudantium aperiam, saepe quos. Mollitia fugiat animi suscipit voluptate quaerat magnam error qui repellendus alias consequuntur perferendis quae, voluptatum, nobis molestiae laboriosam facilis pariatur nihil in praesentium. Delectus labore iure consequuntur enim recusandae ipsa minus beatae omnis voluptas placeat. Amet quas numquam eius asperiores quibusdam tenetur error nesciunt dolores similique? Eligendi incidunt eum vitae doloremque cumque voluptate illo quas perspiciatis repellat! Veritatis voluptatibus architecto amet magnam veniam minus reprehenderit nobis explicabo atque totam officia molestias quibusdam aliquid exercitationem officiis, est quod id rerum omnis aut. Ab aliquid eaque natus? Nulla nostrum odit magni porro sed, ducimus ea in saepe corporis asperiores quidem aliquid non aspernatur alias eaque! Officiis cumque natus nihil accusantium quibusdam perspiciatis rerum. At explicabo officia consequuntur. Sint quae necessitatibus ipsum, neque voluptatem ullam? Laudantium fugit quisquam aliquid laborum omnis nostrum incidunt repudiandae assumenda recusandae reprehenderit ab minima, nobis optio amet, enim pariatur eum possimus! Voluptas molestiae, temporibus aperiam saepe vitae enim autem obcaecati voluptatem quisquam beatae vel eius ullam ducimus aliquam dignissimos, quaerat dolore itaque possimus ipsa labore? Illo dicta omnis repudiandae iure, obcaecati sit expedita facilis beatae nam nisi, modi, quae cupiditate? Sed aspernatur assumenda necessitatibus, optio excepturi qui voluptas modi laudantium labore soluta corporis ab nam in quos dolore deserunt saepe placeat possimus numquam incidunt quas nostrum quidem. Nostrum nesciunt exercitationem qui. Nisi sed beatae fugiat aliquid minima enim mollitia explicabo dicta aspernatur. Asperiores atque beatae iusto numquam commodi, dolor nisi. Odit praesentium iusto sapiente nostrum numquam, fugit dolores similique cum voluptatibus dolorem eligendi ducimus reprehenderit ab? Debitis officia voluptate officiis pariatur omnis, porro voluptatum esse aut repudiandae magnam dolorum alias ipsum ad illo ratione molestiae velit vitae eaque quia at adipisci cupiditate sequi. Voluptatum perspiciatis accusantium similique? Corporis ullam odit nesciunt suscipit beatae. Quia quisquam, nobis dolore voluptas, impedit ab provident maxime minus magnam officiis tempore eum enim culpa, eius accusantium quas animi doloremque adipisci debitis. Reiciendis totam iusto consequatur quo vero amet asperiores ipsam quis! Voluptatibus laborum iusto facere saepe dolores enim impedit ex, quae eos officiis corrupti exercitationem, tempora numquam expedita accusamus id quibusdam quis vel quos blanditiis excepturi nisi similique consequatur optio. Aspernatur nobis autem fugiat quos facere nihil necessitatibus amet, nulla sed eaque minus provident, est blanditiis optio eveniet, consectetur voluptate? Minima officia rem architecto molestias rerum veritatis suscipit repellendus magni facilis enim, aliquid provident.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
